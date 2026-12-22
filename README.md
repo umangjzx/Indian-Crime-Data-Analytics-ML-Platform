@@ -84,6 +84,21 @@ It predicts `TOTAL_IPC` from the individual crime columns, but `TOTAL_IPC` **is*
 
 On the synthetic table the gradient-boosting model does **not** clearly beat the 3-year-mean baseline (12.6% vs 12.1% MAPE); expect that to be true on real data too unless there are real trends, which is why the baseline is always shown. Crime statistics reflect reporting practices as well as crime; do not use for decisions about individuals or communities.
 
+### v3: real NCRB data, and what it showed
+
+Everything above was checked on synthetic data because the real file was missing. `crimeintel/ncrb.py` now pulls NCRB's **state-wise IPC crime totals for 2014 to 2023** from data.gov.in (the 2023 "Crime in India" tables appeared in mid-2026) into `data/ncrb_state_ipc.csv`: 33 states and UTs, 10 years, committed so tests run offline. Refresh with `python -m crimeintel.ncrb refresh` (key in a gitignored `.env`). Jammu & Kashmir, Ladakh and Dadra & Nagar Haveli / Daman & Diu are left out because their boundaries changed in 2019-20. These are state totals, not district records, so the district-level features of the API are not exercised by this data.
+
+Rolling-origin forecast check on the real series (`python -m crimeintel.real_eval`, `results/real_state_forecast.json`), mean absolute percentage error per state-year:
+
+| | Gradient boosting | "Same as last year" | 3-year mean |
+|---|---|---|---|
+| All folds, 2018 to 2023 | 16.6% | **14.7%** | 16.8% |
+| Years not touched by the 2020 spike (2018, 2019, 2023) | 11.3% | **10.5%** | 15.5% |
+
+**The model does not beat "same as last year" on real data.** That is the result the synthetic check already hinted at, now confirmed. Use the baseline.
+
+The data also contains a break no model would predict: **Tamil Nadu recorded 891,700 IPC crimes in 2020, 5.3 times its 2019 figure (168,116), then 322,852 in 2021 and 193,913 in 2022**. The median state was flat (0.98x). Gujarat (2.7x) and Puducherry (2.1x) also jumped. I have not looked at which offence heads drove this; a lockdown-violation surge is the likely cause and should be confirmed in the crime-head table before anyone relies on it. Either way, raw IPC totals for 2020 to 2022 are not comparable with other years, and the anomaly detector will flag them correctly but for administrative reasons, not because crime changed.
+
 The Streamlit app (`app.py`) is unchanged.
 
 ```bash
