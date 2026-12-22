@@ -104,7 +104,7 @@ flowchart LR
 ### 1️⃣ Clone the repository
 ```bash
 git clone https://github.com/umangjzx/Indian-Crime-Data-Analytics-ML-Platform.git
-cd yourrepo
+cd Indian-Crime-Data-Analytics-ML-Platform
 
 ---
 
