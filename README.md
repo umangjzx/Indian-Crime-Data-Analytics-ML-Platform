@@ -54,12 +54,57 @@ A full-featured Streamlit dashboard for analyzing, visualizing, and predicting c
 
 ---
 
+## Architecture
+
+```mermaid
+flowchart LR
+    subgraph v1["v1 Streamlit dashboard"]
+        UP["Uploaded CSV"]
+        APP["app.py<br/>6 pages: EDA, prediction, clustering, trends"]
+        UP --> APP
+    end
+    subgraph v2["v2 crimeintel analytics API"]
+        CLIENT["Client"]
+        API["FastAPI api.py<br/>GET /health and POST /analyze"]
+        DATA["data.py<br/>clean and drop aggregate rows"]
+        BRIEFB["brief.py<br/>build summary and Briefer"]
+        ANA["analyze.py<br/>YoY anomalies and KMeans clusters"]
+        FC["forecast.py<br/>rolling origin check and next year"]
+        LLM["llm.py<br/>optional LLM"]
+        CLIENT -->|"csv text"| API
+        API --> DATA
+        API --> BRIEFB
+        BRIEFB --> ANA
+        BRIEFB --> FC
+        API --> ANA
+        API --> FC
+        BRIEFB -.->|"optional reword"| LLM
+    end
+    subgraph v3["v3 real NCRB data"]
+        GOV["data.gov.in API"]
+        NCRB["ncrb.py refresh"]
+        SNAP["data/ncrb_state_ipc.csv"]
+        REAL["real_eval.py"]
+        OUT["results/real_state_forecast.json"]
+        GOV --> NCRB --> SNAP
+        SNAP --> REAL
+        REAL --> FC
+        REAL --> OUT
+    end
+```
+
+- **v1 dashboard**: `app.py` (Streamlit, one file; upload a CSV and pick a page from the sidebar).
+- **API**: `crimeintel/api.py` (FastAPI: `/health`, `POST /analyze`), served by the `Dockerfile`.
+- **Cleaning and analysis**: `crimeintel/data.py`, `crimeintel/analyze.py` (anomalies, state clusters), `crimeintel/forecast.py` (rolling-origin check against baselines).
+- **Brief**: `crimeintel/brief.py` and `crimeintel/llm.py` (rule text, optionally reworded by an OpenAI-compatible LLM when configured).
+- **Real data**: `crimeintel/ncrb.py` (refresh from data.gov.in into `data/ncrb_state_ipc.csv`), `crimeintel/real_eval.py` (writes `results/real_state_forecast.json`).
+
 ## 📦 Installation
 
 ### 1️⃣ Clone the repository
 ```bash
 git clone https://github.com/umangjzx/Indian-Crime-Data-Analytics-ML-Platform.git
-cd yourrepo
+cd Indian-Crime-Data-Analytics-ML-Platform
 
 ---
 
