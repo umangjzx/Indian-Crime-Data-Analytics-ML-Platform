@@ -1,0 +1,97 @@
+{
+  "source": "data.gov.in NCRB state-wise IPC crimes, 2014-2023",
+  "states": 33,
+  "years": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023
+  ],
+  "folds": [
+    {
+      "year": 2018,
+      "n": 33,
+      "model": 12.1,
+      "last_year": 11.6,
+      "mean3": 11.9
+    },
+    {
+      "year": 2019,
+      "n": 33,
+      "model": 9.4,
+      "last_year": 9.6,
+      "mean3": 13.0
+    },
+    {
+      "year": 2020,
+      "n": 33,
+      "model": 17.6,
+      "last_year": 18.8,
+      "mean3": 19.1
+    },
+    {
+      "year": 2021,
+      "n": 33,
+      "model": 23.4,
+      "last_year": 18.6,
+      "mean3": 12.9
+    },
+    {
+      "year": 2022,
+      "n": 33,
+      "model": 25.0,
+      "last_year": 19.0,
+      "mean3": 22.4
+    },
+    {
+      "year": 2023,
+      "n": 33,
+      "model": 12.4,
+      "last_year": 10.3,
+      "mean3": 21.7
+    }
+  ],
+  "all_folds": {
+    "model": 16.64,
+    "last_year": 14.65,
+    "mean3": 16.83
+  },
+  "calm_years_only": {
+    "years": [
+      2018,
+      2019,
+      2023
+    ],
+    "model": 11.28,
+    "last_year": 10.48,
+    "mean3": 15.51
+  },
+  "model_beats_last_year_all_folds": false,
+  "ratio_2020_over_2019": {
+    "median_state": 0.98,
+    "largest": {
+      "TAMIL NADU": 5.3,
+      "GUJARAT": 2.74,
+      "PUDUCHERRY": 2.12,
+      "ANDHRA PRADESH": 1.59
+    }
+  },
+  "tamil_nadu": {
+    "2014": 193200,
+    "2015": 187558,
+    "2016": 179896,
+    "2017": 178836,
+    "2018": 185912,
+    "2019": 168116,
+    "2020": 891700,
+    "2021": 322852,
+    "2022": 193913,
+    "2023": 203804
+  }
+}
